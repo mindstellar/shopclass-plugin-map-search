@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+### Changed
+- Tested with Shopclass 7.2.
+
 ## 0.1.3
 
 ### Changed
