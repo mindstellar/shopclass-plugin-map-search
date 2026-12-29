@@ -132,9 +132,17 @@
   }
 
   // Label only visible, unclustered pins. A crowded or unpriced pin keeps its normal dot.
-  function priceMarkers(map, gl, locale, open) {
+  function priceMarkers(el, map, gl, locale, open) {
     var markers = new Map();
     var dirty = true;
+    var highlighted = null;
+    el.addEventListener('map-search:highlight', function (event) {
+      var id = Number(event.detail.id) || null;
+      if (highlighted === id) return;
+      highlighted = id;
+      refresh();
+      map.triggerRepaint();
+    });
     function refresh() { dirty = true; }
     map.on('moveend', refresh);
     map.on('sourcedata', function (e) { if (e.sourceId === SOURCE) refresh(); });
@@ -161,7 +169,8 @@
         var box = boxes[index];
         var width = 12 + label.length * 4.5;
         if (box.x < width || box.x > right - width || box.y < 18 || box.y > bottom - 18) return;
-        if (boxes.some(function (other) {
+        var active = highlighted === p.id;
+        if (!active && boxes.some(function (other) {
           return other.id !== p.id && Math.abs(other.x - box.x) < other.w + width && Math.abs(other.y - box.y) < other.h + 18;
         })) return;
         box.w = width;
@@ -171,6 +180,7 @@
           var button = document.createElement('button');
           button.type = 'button';
           button.className = 'map-search-price';
+          button.dataset.listingId = p.id;
           button.addEventListener('click', function (e) {
             e.stopPropagation();
             open(marker.feature);
@@ -180,8 +190,10 @@
         marker.feature = f;
         marker.setLngLat(f.geometry.coordinates);
         if (!markers.has(p.id)) marker.addTo(map);
-        marker.getElement().textContent = label;
-        marker.getElement().setAttribute('aria-label', p.price + ' · ' + p.title);
+        var node = marker.getElement();
+        node.classList.toggle('is-highlighted', active);
+        if (node.textContent !== label) node.textContent = label;
+        node.setAttribute('aria-label', p.price + ' · ' + p.title);
         next.set(p.id, marker);
       });
       markers.forEach(function (marker, id) { if (!next.has(id)) marker.remove(); });
@@ -522,6 +534,9 @@
         .setLngLat(f.geometry.coordinates.slice())
         .setDOMContent(popupNode(f.properties, text))
         .addTo(map);
+      popup.on('close', function () {
+        el.dispatchEvent(new CustomEvent('map-search:close', { detail: { id: f.properties.id } }));
+      });
       var top = (bar ? bar.getBoundingClientRect().bottom : canvas.getBoundingClientRect().top) + 8;
       var gap = popup.getElement().getBoundingClientRect().top - top;
       if (gap < 0) map.panBy([0, gap]);
@@ -529,7 +544,7 @@
     map.on('click', SOURCE + '-pins', function (e) {
       if (e.features && e.features[0]) openPin(e.features[0]);
     });
-    if (cfg.priceLabels) priceMarkers(map, gl, cfg.locale, openPin);
+    if (cfg.priceLabels) priceMarkers(el, map, gl, cfg.locale, openPin);
     [SOURCE + '-clusters', SOURCE + '-pins'].forEach(function (id) {
       map.on('mouseenter', id, function () { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6
+
+### Added
+- Themes can highlight the matching price when a visitor points at a listing.
+
 ## 0.1.5
 
 ### Added
