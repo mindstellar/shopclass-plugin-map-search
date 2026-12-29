@@ -103,6 +103,7 @@ final class Widget
             'style'     => Config::withKey(Config::styleUrl()),
             'styleDark' => $dark === '' ? '' : Config::withKey($dark),
             'pins'      => (string) ($page['pins'] ?? ''),
+            'priceLabels' => !empty($opts['price_labels']),
             'search'    => ($opts['search_button'] ?? true) ? (string) ($page['search'] ?? '') : '',
             'token'     => self::BOX_TOKEN,
             'params'    => $params,

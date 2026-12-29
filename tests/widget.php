@@ -73,6 +73,7 @@ check('a status line read out', str_contains($html, 'role="status" aria-live="po
 check('a list link', preg_match('#<a class="map-search-list" href="https://shop.test/search\?sPattern=bike&amp;sCategory=3">Show the listings as a list</a>#', $html) === 1);
 check('a hidden Search this area link', str_contains($html, '<a class="map-search-area" href="') && str_contains($html, '" hidden>Search this area</a>'));
 $cfg = config_of($html);
+pin('price labels default to off', false, $cfg['priceLabels']);
 pin('style', 'https://tiles.openfreemap.org/styles/liberty', $cfg['style']);
 pin('pins route', 'https://shop.test/map-search/pins', $cfg['pins']);
 pin('search filters only, no page', array('sPattern' => 'bike', 'sCategory' => '3'), $cfg['params']);
@@ -96,9 +97,10 @@ check('the list link is escaped', !str_contains($html, '<script>alert(1)'));
 
 harness_section('options from a theme');
 fresh();
-$html = Widget::render(array('class' => 'home-map "><b> x', 'center' => array(51.5, -0.12), 'zoom' => 30, 'search_button' => false));
+$html = Widget::render(array('class' => 'home-map "><b> x', 'center' => array(51.5, -0.12), 'zoom' => 30, 'search_button' => false, 'price_labels' => true));
 check('only safe class names', str_contains($html, '<section class="map-search home-map x"'));
 $cfg = config_of($html);
+pin('a theme can opt into price labels', true, $cfg['priceLabels']);
 pin('centre', array(51.5, -0.12), $cfg['center']);
 pin('zoom held to 18', 18.0, (float) $cfg['zoom']);
 pin('no Search this area', '', $cfg['search']);

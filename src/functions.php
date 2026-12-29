@@ -18,7 +18,7 @@ if (!function_exists('map_search_render')) {
      * Print the listings map here. Prints nothing while distance search is off, while no
      * listing has a map position, or when the map is already on the page.
      *
-     * @param array{class?:string,center?:array{0:float,1:float},zoom?:float|int,search_button?:bool} $opts
+     * @param array{class?:string,center?:array{0:float,1:float},zoom?:float|int,search_button?:bool,price_labels?:bool} $opts
      */
     function map_search_render(array $opts = array()): void
     {

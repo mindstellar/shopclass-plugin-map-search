@@ -192,3 +192,28 @@ a.map-search-popup:hover strong {
     --map-search-height: 280px;
   }
 }
+
+.map-search button.map-search-price {
+  padding: 0 10px;
+  border: 2px solid var(--map-search-ring);
+  border-radius: 99px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.22);
+  color: var(--map-search-price-fg, var(--map-search-cluster-text));
+  background: var(--map-search-price-bg, var(--map-search-cluster));
+  font: 700 13px/26px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.map-search button.map-search-price::before {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
+}
+
+.map-search button.map-search-price:is(:hover, :focus-visible) {
+  outline: 3px solid var(--map-search-focus);
+  outline-offset: 2px;
+  z-index: 1;
+}

@@ -58,6 +58,15 @@ t('pins become points, bad ones are dropped', () => {
   assert.strictEqual(g.features[0].properties.approx, true);
 });
 
+t('labels keep amounts exact and respect the site format', () => {
+  assert.strictEqual(m.pinPrice('$895,000', 'en_US'), '$895K');
+  assert.strictEqual(m.pinPrice('$1,250,000', 'en-US'), '$1.25M');
+  assert.strictEqual(m.pinPrice('$3,200', 'en_US'), '$3,200');
+  assert.strictEqual(m.pinPrice('$895,090', 'en_US'), '$895,090');
+  assert.strictEqual(m.pinPrice('1.250.000 €', 'de_DE'), '1.250.000 €');
+  assert.strictEqual(m.pinPrice('Free', 'en_US'), 'Free');
+});
+
 t('only http(s) links', () => {
   assert.strictEqual(m.safeUrl('javascript:alert(1)', 'https://shop.test/'), '');
   assert.strictEqual(m.safeUrl('data:text/html,x', 'https://shop.test/'), '');

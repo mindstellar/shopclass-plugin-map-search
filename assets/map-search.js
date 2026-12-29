@@ -121,6 +121,75 @@
     };
   }
 
+  // Only shorten exact thousands with unambiguous English grouping. The popup keeps the full price.
+  function pinPrice(price, locale) {
+    if (!/^en(?:[-_]US)?$/i.test(locale)) return price;
+    var match = /^([^\d.,]*)(\d{1,3}(?:,\d{3})*,000)([^\d.,]*)$/.exec(price);
+    if (!match) return price;
+    var n = Number(match[2].replace(/,/g, ''));
+    if (!Number.isSafeInteger(n) || n < 100000) return price;
+    return match[1] + (n >= 1000000 ? (n / 1000000) + 'M' : (n / 1000) + 'K') + match[3];
+  }
+
+  // Label only visible, unclustered pins. A crowded or unpriced pin keeps its normal dot.
+  function priceMarkers(map, gl, locale, open) {
+    var markers = new Map();
+    var dirty = true;
+    function refresh() { dirty = true; }
+    map.on('moveend', refresh);
+    map.on('sourcedata', function (e) { if (e.sourceId === SOURCE) refresh(); });
+    map.on('resize', refresh);
+    map.on('render', function () {
+      if (!dirty || map.isMoving() || !map.getLayer(SOURCE + '-pins')) return;
+      dirty = false;
+      var canvas = map.getCanvas();
+      var right = canvas.clientWidth;
+      var bottom = canvas.clientHeight;
+      var next = new Map();
+      var boxes = [];
+      var pins = map.queryRenderedFeatures({ layers: [SOURCE + '-pins', SOURCE + '-clusters'] });
+      pins.forEach(function (f) {
+        var p = f.properties;
+        var point = map.project(f.geometry.coordinates);
+        boxes.push({ id: p.id, x: point.x, y: point.y, w: p.point_count ? 25 : 9, h: p.point_count ? 25 : 9 });
+      });
+      pins.forEach(function (f, index) {
+        var p = f.properties;
+        if (!p.price || next.has(p.id)) return;
+        var label = pinPrice(p.price, locale);
+        if (label.length > 14) return;
+        var box = boxes[index];
+        var width = 12 + label.length * 4.5;
+        if (box.x < width || box.x > right - width || box.y < 18 || box.y > bottom - 18) return;
+        if (boxes.some(function (other) {
+          return other.id !== p.id && Math.abs(other.x - box.x) < other.w + width && Math.abs(other.y - box.y) < other.h + 18;
+        })) return;
+        box.w = width;
+        box.h = 18;
+        var marker = markers.get(p.id);
+        if (!marker) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'map-search-price';
+          button.addEventListener('click', function (e) {
+            e.stopPropagation();
+            open(marker.feature);
+          });
+          marker = new gl.Marker({ element: button });
+        }
+        marker.feature = f;
+        marker.setLngLat(f.geometry.coordinates);
+        if (!markers.has(p.id)) marker.addTo(map);
+        marker.getElement().textContent = label;
+        marker.getElement().setAttribute('aria-label', p.price + ' · ' + p.title);
+        next.set(p.id, marker);
+      });
+      markers.forEach(function (marker, id) { if (!next.has(id)) marker.remove(); });
+      markers = next;
+    });
+  }
+
+
   function format(text, n) {
     return String(text).replace('%d', String(n));
   }
@@ -376,6 +445,7 @@
       var src = map.getSource(SOURCE);
       if (src) src.setData(data);
       var n = data.features.length;
+      status.classList.toggle('map-search-count', n > 0 && !more);
       status.textContent = n === 0 ? text.none : (more ? format(text.more, cap) : format(text.count, n));
     }
 
@@ -402,6 +472,7 @@
       }
       if (aborter) aborter.abort();
       aborter = typeof AbortController === 'function' ? new AbortController() : null;
+      status.classList.remove('map-search-count');
       status.textContent = text.loading;
       fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin', signal: aborter ? aborter.signal : undefined })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(String(r.status))); })
@@ -444,9 +515,7 @@
         map.easeTo({ center: f.geometry.coordinates, zoom: z });
       }).catch(function () {});
     });
-    map.on('click', SOURCE + '-pins', function (e) {
-      var f = e.features && e.features[0];
-      if (!f) return;
+    function openPin(f) {
       if (popup) popup.remove();
       if (!pinEvent(el, f.properties, location.href)) return;
       popup = new gl.Popup({ offset: 12, maxWidth: '280px' })
@@ -456,7 +525,11 @@
       var top = (bar ? bar.getBoundingClientRect().bottom : canvas.getBoundingClientRect().top) + 8;
       var gap = popup.getElement().getBoundingClientRect().top - top;
       if (gap < 0) map.panBy([0, gap]);
+    }
+    map.on('click', SOURCE + '-pins', function (e) {
+      if (e.features && e.features[0]) openPin(e.features[0]);
     });
+    if (cfg.priceLabels) priceMarkers(map, gl, cfg.locale, openPin);
     [SOURCE + '-clusters', SOURCE + '-pins'].forEach(function (id) {
       map.on('mouseenter', id, function () { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });
@@ -506,6 +579,7 @@
     foldCredit: foldCredit,
     pinsUrl: pinsUrl,
     geojson: geojson,
+    pinPrice: pinPrice,
     safeUrl: safeUrl,
     styleFont: styleFont,
     isDark: isDark,
