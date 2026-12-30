@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- Expose the map to themes after controls are installed.
+
 ## 0.1.5
 
 ### Added

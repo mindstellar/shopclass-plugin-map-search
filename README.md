@@ -61,6 +61,8 @@ osc_add_filter('map_search_auto_place', static fn () => false);
 
 Price buttons expose the listing ID in `data-listing-id`. Dispatch `new CustomEvent('map-search:highlight', {detail: {id}})` on the map to highlight that price, including a crowded price. Pass `null` as the ID to clear. Style `.map-search-price.is-highlighted` in the theme. The map emits `map-search:close` when its popup closes. The status line has the class `map-search-count` while it shows only the number of listings.
 
+Listen for `map-search:ready` on the map container before initialisation. `event.detail.map` gives the MapLibre instance for additional controls. Wait for its `load` event before adding layers.
+
 A pin click fires a cancelable `map-search:pin` event on the map (`detail`: `id`, `url`, `title`); call `preventDefault()` to open the listing your own way instead of the card.
 
 Style it with CSS variables on `.map-search`: `--map-search-height`, `--map-search-radius`, `--map-search-pin`, `--map-search-cluster`, `--map-search-cluster-text`, `--map-search-ring`, `--map-search-button-bg`, `--map-search-button-fg`, `--map-search-focus` and others in `assets/map-search.css`. The pin and cluster colours are read from `--map-search-pin`, `--map-search-cluster`, `--map-search-cluster-text` and `--map-search-ring` on the map, and again when the page switches between light and dark, so `light-dark()` values work.

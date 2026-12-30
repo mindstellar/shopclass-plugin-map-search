@@ -396,6 +396,7 @@
     map.getCanvas().setAttribute('aria-label', text.map || '');
     map.addControl(new gl.NavigationControl({ showCompass: false }), 'top-right');
     map.addControl(new gl.AttributionControl(creditOptions(cfg.credit)), 'bottom-right');
+    el.dispatchEvent(new CustomEvent('map-search:ready', { detail: { map: map } }));
     setTimeout(function () { foldCredit(el); }, 5000);
 
     var data = geojson([]);
