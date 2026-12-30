@@ -59,7 +59,7 @@ Options: `class` (extra class names), `center` (`array(lat, lng)`), `zoom`, `sea
 osc_add_filter('map_search_auto_place', static fn () => false);
 ```
 
-Price buttons expose the listing ID in `data-listing-id`. Dispatch `new CustomEvent('map-search:highlight', {detail: {id}})` on the map to highlight that price, including a crowded price. Pass `null` as the ID to clear. Style `.map-search-price.is-highlighted` in the theme. The map emits `map-search:close` when its popup closes.
+Price buttons expose the listing ID in `data-listing-id`. Dispatch `new CustomEvent('map-search:highlight', {detail: {id}})` on the map to highlight that price, including a crowded price. Pass `null` as the ID to clear. Style `.map-search-price.is-highlighted` in the theme. The map emits `map-search:close` when its popup closes. The status line has the class `map-search-count` while it shows only the number of listings.
 
 A pin click fires a cancelable `map-search:pin` event on the map (`detail`: `id`, `url`, `title`); call `preventDefault()` to open the listing your own way instead of the card.
 

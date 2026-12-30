@@ -137,7 +137,7 @@
     var dirty = true;
     var highlighted = null;
     el.addEventListener('map-search:highlight', function (event) {
-      var id = Number(event.detail.id) || null;
+      var id = Number(event.detail && event.detail.id) || null;
       if (highlighted === id) return;
       highlighted = id;
       refresh();
@@ -148,7 +148,8 @@
     map.on('sourcedata', function (e) { if (e.sourceId === SOURCE) refresh(); });
     map.on('resize', refresh);
     map.on('render', function () {
-      if (!dirty || map.isMoving() || !map.getLayer(SOURCE + '-pins')) return;
+      // A style switch renders once before the pins are back; keep the buttons until then.
+      if (!dirty || map.isMoving() || !map.getLayer(SOURCE + '-pins') || !map.isSourceLoaded(SOURCE)) return;
       dirty = false;
       var canvas = map.getCanvas();
       var right = canvas.clientWidth;
@@ -170,11 +171,15 @@
         var width = 12 + label.length * 4.5;
         if (box.x < width || box.x > right - width || box.y < 18 || box.y > bottom - 18) return;
         var active = highlighted === p.id;
-        if (!active && boxes.some(function (other) {
+        var crowded = boxes.some(function (other) {
           return other.id !== p.id && Math.abs(other.x - box.x) < other.w + width && Math.abs(other.y - box.y) < other.h + 18;
-        })) return;
-        box.w = width;
-        box.h = 18;
+        });
+        if (crowded && !active) return;
+        // A crowded price shows only while highlighted, so it must not push its neighbours away.
+        if (!crowded) {
+          box.w = width;
+          box.h = 18;
+        }
         var marker = markers.get(p.id);
         if (!marker) {
           var button = document.createElement('button');
@@ -200,7 +205,6 @@
       markers = next;
     });
   }
-
 
   function format(text, n) {
     return String(text).replace('%d', String(n));

@@ -193,6 +193,11 @@ a.map-search-popup:hover strong {
   }
 }
 
+/* A raised price button stays below an open card. */
+.map-search .maplibregl-canvas-container {
+  isolation: isolate;
+}
+
 .map-search button.map-search-price {
   padding: 0 10px;
   border: 2px solid var(--map-search-ring);
