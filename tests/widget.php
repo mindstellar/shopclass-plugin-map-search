@@ -84,6 +84,14 @@ pin('the map credit', '© OpenStreetMap contributors', $cfg['credit']);
 pin('a second render on the page prints nothing', '', Widget::render());
 pin('and queues nothing more', 1, count($GLOBALS['scripts']['enqueued']));
 
+harness_section('list-first placement');
+fresh();
+$html = Widget::render(array('lazy' => true));
+pin('MapLibre deferred', array(), $GLOBALS['scripts']['registered']['map-search'][1]);
+check('widget can start on visibility', str_contains($html, ' data-map-lazy'));
+check('only the small stylesheet is linked', substr_count($html, '<link rel="stylesheet"') === 1 && str_contains($html, 'map-search.css'));
+check('uses the versioned assets', str_contains($html, 'maplibre-gl.css?v=1') && str_contains($html, 'maplibre-gl.js?v=1'));
+
 harness_section('config is escaped for a script block');
 fresh(true, array('style_url' => 'https://x.example/s.json?a=</script><b>'));
 Params::$values = array('sPattern' => '</script><script>alert(1)</script>"\'&');

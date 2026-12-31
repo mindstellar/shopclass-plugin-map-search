@@ -49,8 +49,15 @@ final class Widget
             return '';
         }
         self::$done = true;
-        osc_register_script('maplibre-gl', Plugin::asset('assets/maplibre/maplibre-gl.js'));
-        osc_register_script('map-search', Plugin::asset('assets/map-search.js'), array('maplibre-gl'));
+        $lazy = !empty($opts['lazy']);
+        $script = Plugin::asset('assets/maplibre/maplibre-gl.js');
+        $style = Plugin::asset('assets/maplibre/maplibre-gl.css');
+        $styles = array(Plugin::asset('assets/map-search.css'));
+        if (!$lazy) {
+            osc_register_script('maplibre-gl', $script);
+            array_unshift($styles, $style);
+        }
+        osc_register_script('map-search', Plugin::asset('assets/map-search.js'), $lazy ? array() : array('maplibre-gl'));
         osc_enqueue_script('map-search');
 
         $params = Pins::searchParams((array) \Params::getParamsAsArray());
@@ -64,8 +71,9 @@ final class Widget
                 'near'   => osc_search_near(),
                 'locale' => (string) osc_current_user_locale(),
             )),
-            array(Plugin::asset('assets/maplibre/maplibre-gl.css'), Plugin::asset('assets/map-search.css')),
-            self::cssClass((string) ($opts['class'] ?? ''))
+            $styles,
+            self::cssClass((string) ($opts['class'] ?? '')),
+            $lazy ? array('script' => $script, 'style' => $style) : array()
         );
     }
 
@@ -145,7 +153,7 @@ final class Widget
      * @param array<string,mixed> $config
      * @param string[]            $css    stylesheet URLs
      */
-    public static function html(array $config, array $css = array(), string $class = ''): string
+    public static function html(array $config, array $css = array(), string $class = '', array $lazy = array()): string
     {
         $e    = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $text = $config['text'];
@@ -155,8 +163,10 @@ final class Widget
         }
         $json = (string) json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
+        $attrs = $lazy ? ' data-map-lazy="' . $e($lazy['script']) . '" data-map-css="' . $e($lazy['style']) . '"' : '';
+
         return $out
-            . '<section class="map-search' . ($class !== '' ? ' ' . $e($class) : '') . '" aria-label="' . $e($text['map']) . '" data-map-search>'
+            . '<section class="map-search' . ($class !== '' ? ' ' . $e($class) : '') . '" aria-label="' . $e($text['map']) . '" data-map-search' . $attrs . '>'
             . '<script type="application/json" class="map-search-config">' . $json . '</script>'
             . '<div class="map-search-canvas"></div>'
             . '<div class="map-search-bar">'

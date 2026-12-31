@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7
+
+- Load MapLibre on demand for maps that start hidden.
+
 ## 0.1.6
 
 - Expose the map to themes after controls are installed.

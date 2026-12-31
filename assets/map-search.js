@@ -576,9 +576,44 @@
   }
 
   function start() {
+    function load(el) {
+      var js = new URL(el.dataset.mapLazy, document.baseURI);
+      var css = new URL(el.dataset.mapCss, document.baseURI);
+      if (js.origin !== location.origin || css.origin !== location.origin) {
+        el.dispatchEvent(new CustomEvent('map-search:error'));
+        return;
+      }
+      var style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = css.href;
+      var script = document.createElement('script');
+      script.src = js.href;
+      var add = function (node) {
+        return new Promise(function (resolve, reject) {
+          node.onload = resolve;
+          node.onerror = reject;
+          document.head.appendChild(node);
+        });
+      };
+      Promise.all([add(style), window.maplibregl || add(script)]).then(function () {
+        init(el);
+        if (!el.classList.contains('is-ready')) throw new Error();
+      }).catch(function () {
+        el.dispatchEvent(new CustomEvent('map-search:error'));
+      });
+    }
+
     var run = function () {
-      var els = document.querySelectorAll('[data-map-search]');
-      for (var i = 0; i < els.length; i++) init(els[i]);
+      var el = document.querySelector('[data-map-search]');
+      if (!el) return;
+      if (!el.hasAttribute('data-map-lazy')) return init(el);
+      if (!window.IntersectionObserver) return load(el);
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        observer.disconnect();
+        load(el);
+      });
+      observer.observe(el);
     };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', run);

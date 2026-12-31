@@ -51,6 +51,8 @@ Themes place the map; the plugin draws it. The map shows on the `search_ads_list
 <?php if (function_exists('map_search_render')) { map_search_render(); } ?>
 ```
 
+Use `map_search_render(["lazy" => true])` to fetch MapLibre when the map enters the viewport. Hide a list-only map with `display: none`. Listen for `map-search:error` to fall back to the list.
+
 Use `map_search_render(['price_labels' => true])` for price buttons. They open the same card as a pin. Crowded or unpriced locations keep their pins. The default is off. Set `--map-search-price-bg` and `--map-search-price-fg` for the button colours.
 
 Options: `class` (extra class names), `center` (`array(lat, lng)`), `zoom`, `search_button` (`false` hides **Search this area**). The map is drawn once per page. A theme that places it itself turns the hook off:
