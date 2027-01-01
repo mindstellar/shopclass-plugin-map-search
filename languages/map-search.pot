@@ -8,19 +8,19 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Language: \n"
 
-#: settings.php:87
+#: settings.php:88
 msgid "-180 to 180."
 msgstr ""
 
-#: settings.php:95
+#: settings.php:96
 msgid "0 shows the world, 18 a street."
 msgstr ""
 
-#: settings.php:44
+#: settings.php:45
 msgid "A MapLibre style JSON over https. The default is OpenFreeMap, which needs no key. For a provider with a key, put {key} where the key goes."
 msgstr ""
 
-#: settings.php:23
+#: settings.php:24
 msgid "A map of listings on the search page. Visitors move the map and press \"Search this area\" to see the listings in it."
 msgstr ""
 
@@ -36,19 +36,19 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: settings.php:53
+#: settings.php:54
 msgid "Dark map style address"
 msgstr ""
 
-#: settings.php:78
+#: settings.php:79
 msgid "Default centre latitude"
 msgstr ""
 
-#: settings.php:86
+#: settings.php:87
 msgid "Default centre longitude"
 msgstr ""
 
-#: settings.php:94
+#: settings.php:95
 msgid "Default zoom"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgstr ""
 msgid "Hospitals"
 msgstr ""
 
-#: settings.php:79
+#: settings.php:80
 msgid "Leave both centre fields empty and the map zooms to fit the listings. Otherwise -90 to 90."
 msgstr ""
 
@@ -76,11 +76,11 @@ msgstr ""
 msgid "Loading listings…"
 msgstr ""
 
-#: settings.php:32
+#: settings.php:33
 msgid "Map"
 msgstr ""
 
-#: settings.php:21
+#: settings.php:22
 msgid "Map Search"
 msgstr ""
 
@@ -96,23 +96,23 @@ msgstr ""
 msgid "Map of listings"
 msgstr ""
 
-#: settings.php:43
+#: settings.php:44
 msgid "Map style address"
 msgstr ""
 
-#: settings.php:38
+#: settings.php:39
 msgid "Map tiles"
 msgstr ""
 
-#: settings.php:73
+#: settings.php:74
 msgid "Map view"
 msgstr ""
 
-#: settings.php:121
+#: settings.php:122
 msgid "Maximum distance in metres"
 msgstr ""
 
-#: settings.php:112
+#: settings.php:113
 #: src/Nearby.php:59
 msgid "Nearby places"
 msgstr ""
@@ -125,7 +125,7 @@ msgstr ""
 msgid "No nearby places are available on this map."
 msgstr ""
 
-#: settings.php:63
+#: settings.php:64
 msgid "Only for a provider that needs one. It goes in place of {key} and is sent to every visitor's browser, so use a key limited to your site's address. Leave the box blank to keep the saved key."
 msgstr ""
 
@@ -133,11 +133,11 @@ msgstr ""
 msgid "Parks"
 msgstr ""
 
-#: settings.php:103
+#: settings.php:104
 msgid "Pins per map view"
 msgstr ""
 
-#: settings.php:62
+#: settings.php:63
 msgid "Provider key"
 msgstr ""
 
@@ -165,7 +165,7 @@ msgstr ""
 msgid "Shops"
 msgstr ""
 
-#: settings.php:116
+#: settings.php:117
 msgid "Show places near the listing pin"
 msgstr ""
 
@@ -173,11 +173,11 @@ msgstr ""
 msgid "Show the listings as a list"
 msgstr ""
 
-#: settings.php:134
+#: settings.php:135
 msgid "Show the map above the search results"
 msgstr ""
 
-#: settings.php:27
+#: settings.php:28
 msgid "Status"
 msgstr ""
 
@@ -217,7 +217,7 @@ msgstr ""
 msgid "The map shows the first %d listings here. Zoom in to see the rest."
 msgstr ""
 
-#: settings.php:104
+#: settings.php:105
 msgid "The most listings the map loads at once, 50 to 500. Fewer is faster."
 msgstr ""
 
@@ -233,19 +233,19 @@ msgstr ""
 msgid "Use the key as the provider gives it: letters, digits, dots, dashes and underscores."
 msgstr ""
 
-#: settings.php:54
+#: settings.php:55
 msgid "Used when the page is in dark mode. Leave empty to use the style above."
 msgstr ""
 
-#: settings.php:117
+#: settings.php:118
 msgid "Uses public map coordinates and OpenMapTiles points of interest. Distances are straight lines."
 msgstr ""
 
-#: settings.php:129
+#: settings.php:130
 msgid "Where it shows"
 msgstr ""
 
-#: settings.php:135
+#: settings.php:136
 msgid "Works with themes that have a place for it there. Other themes show the map where they call map_search_render()."
 msgstr ""
 
