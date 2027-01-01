@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Map Search 0.1.7\n"
+"Project-Id-Version: Map Search 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/mindstellar/shopclass-plugin-map-search/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,11 +24,15 @@ msgstr ""
 msgid "A map of listings on the search page. Visitors move the map and press \"Search this area\" to see the listings in it."
 msgstr ""
 
-#: src/Widget.php:142
+#: src/Widget.php:151
 msgid "Approximate location"
 msgstr ""
 
-#: src/Widget.php:148
+#: src/Nearby.php:18
+msgid "Cafés"
+msgstr ""
+
+#: src/Widget.php:157
 msgid "Close"
 msgstr ""
 
@@ -48,15 +52,27 @@ msgstr ""
 msgid "Default zoom"
 msgstr ""
 
+#: src/Nearby.php:61
+msgid "Finding nearby places…"
+msgstr ""
+
+#: src/Nearby.php:14
+msgid "Hospitals"
+msgstr ""
+
 #: settings.php:79
 msgid "Leave both centre fields empty and the map zooms to fit the listings. Otherwise -90 to 90."
 msgstr ""
 
-#: src/Widget.php:138
+#: src/Nearby.php:62
+msgid "Listing location"
+msgstr ""
+
+#: src/Widget.php:147
 msgid "Listings on the map: %d"
 msgstr ""
 
-#: src/Widget.php:137
+#: src/Widget.php:146
 msgid "Loading listings…"
 msgstr ""
 
@@ -72,11 +88,11 @@ msgstr ""
 msgid "Map Search needs Shopclass 7.1 or later and is switched off. Update Shopclass to use it."
 msgstr ""
 
-#: src/Widget.php:147
+#: src/Widget.php:156
 msgid "Map credits"
 msgstr ""
 
-#: src/Widget.php:134
+#: src/Widget.php:143
 msgid "Map of listings"
 msgstr ""
 
@@ -92,12 +108,29 @@ msgstr ""
 msgid "Map view"
 msgstr ""
 
-#: src/Widget.php:140
+#: settings.php:121
+msgid "Maximum distance in metres"
+msgstr ""
+
+#: settings.php:112
+#: src/Nearby.php:59
+msgid "Nearby places"
+msgstr ""
+
+#: src/Widget.php:149
 msgid "No listings in this part of the map."
+msgstr ""
+
+#: src/Nearby.php:60
+msgid "No nearby places are available on this map."
 msgstr ""
 
 #: settings.php:63
 msgid "Only for a provider that needs one. It goes in place of {key} and is sent to every visitor's browser, so use a key limited to your site's address. Leave the box blank to keep the saved key."
+msgstr ""
+
+#: src/Nearby.php:16
+msgid "Parks"
 msgstr ""
 
 #: settings.php:103
@@ -108,23 +141,39 @@ msgstr ""
 msgid "Provider key"
 msgstr ""
 
-#: src/Widget.php:146
+#: src/Nearby.php:15
+msgid "Public transport"
+msgstr ""
+
+#: src/Widget.php:155
 msgid "Reset north"
 msgstr ""
 
-#: src/Widget.php:135
+#: src/Nearby.php:13
+msgid "Schools"
+msgstr ""
+
+#: src/Widget.php:144
 msgid "Search this area"
 msgstr ""
 
-#: src/Plugin.php:92
+#: src/Plugin.php:93
 msgid "Set both centre latitude and longitude, or leave both empty."
 msgstr ""
 
-#: src/Widget.php:136
+#: src/Nearby.php:17
+msgid "Shops"
+msgstr ""
+
+#: settings.php:116
+msgid "Show places near the listing pin"
+msgstr ""
+
+#: src/Widget.php:145
 msgid "Show the listings as a list"
 msgstr ""
 
-#: settings.php:117
+#: settings.php:134
 msgid "Show the map above the search results"
 msgstr ""
 
@@ -132,31 +181,39 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: src/Plugin.php:140
+#: src/Nearby.php:65
+msgid "Straight-line distances from the approximate location."
+msgstr ""
+
+#: src/Nearby.php:64
+msgid "Straight-line distances from the listing pin."
+msgstr ""
+
+#: src/Plugin.php:141
 msgid "The OpenStreetMap tile servers are not for sites like this one. Use OpenFreeMap or another provider."
 msgstr ""
 
-#: src/Widget.php:141
+#: src/Widget.php:150
 msgid "The map could not load listings. Try again later."
 msgstr ""
 
-#: src/Plugin.php:117
+#: src/Plugin.php:118
 msgid "The map does not show: distance search is off. Turn it on under Settings → General."
 msgstr ""
 
-#: src/Plugin.php:120
+#: src/Plugin.php:121
 msgid "The map does not show: no live listing has a map position yet. A listing gets one from its city or region, or from its address when an address lookup plugin is set up."
 msgstr ""
 
-#: src/Plugin.php:124
+#: src/Plugin.php:125
 msgid "The map is on. It shows above the search results, and where your theme calls map_search_render()."
 msgstr ""
 
-#: src/Plugin.php:125
+#: src/Plugin.php:126
 msgid "The map is on. It shows where your theme calls map_search_render()."
 msgstr ""
 
-#: src/Widget.php:139
+#: src/Widget.php:148
 msgid "The map shows the first %d listings here. Zoom in to see the rest."
 msgstr ""
 
@@ -164,15 +221,15 @@ msgstr ""
 msgid "The most listings the map loads at once, 50 to 500. Fewer is faster."
 msgstr ""
 
-#: src/Plugin.php:106
+#: src/Plugin.php:107
 msgid "Use a number from %1$s to %2$s."
 msgstr ""
 
-#: src/Plugin.php:143
+#: src/Plugin.php:144
 msgid "Use the https address of a MapLibre style JSON."
 msgstr ""
 
-#: src/Plugin.php:83
+#: src/Plugin.php:84
 msgid "Use the key as the provider gives it: letters, digits, dots, dashes and underscores."
 msgstr ""
 
@@ -180,22 +237,26 @@ msgstr ""
 msgid "Used when the page is in dark mode. Leave empty to use the style above."
 msgstr ""
 
-#: settings.php:112
+#: settings.php:117
+msgid "Uses public map coordinates and OpenMapTiles points of interest. Distances are straight lines."
+msgstr ""
+
+#: settings.php:129
 msgid "Where it shows"
 msgstr ""
 
-#: settings.php:118
+#: settings.php:135
 msgid "Works with themes that have a place for it there. Other themes show the map where they call map_search_render()."
 msgstr ""
 
-#: src/Widget.php:143
+#: src/Widget.php:152
 msgid "Your browser cannot show the map."
 msgstr ""
 
-#: src/Widget.php:144
+#: src/Widget.php:153
 msgid "Zoom in"
 msgstr ""
 
-#: src/Widget.php:145
+#: src/Widget.php:154
 msgid "Zoom out"
 msgstr ""

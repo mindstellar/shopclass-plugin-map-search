@@ -33,6 +33,14 @@ Open Plugins → Map Search → Settings. The **Status** line says whether the m
 
 A keyed provider, for example MapTiler: `https://api.maptiler.com/maps/streets-v2/style.json?key={key}`. The key is sent to every visitor's browser, so limit it to your site's address in the provider's dashboard.
 
+## Nearby places
+
+In **Plugins → Map Search → Settings**, enable **Show places near the listing pin**. Choose a radius of 100–3,000 metres and which categories to show. The default radius is 1,000 metres. The feature starts off.
+
+On a listing with coordinates, the map shows one named place per enabled category, chosen from the OpenMapTiles `poi` layer. Coverage and detail depend on the provider, zoom and loaded tiles. Distances are straight lines from the public pin, in the site's units. Approximate pins are marked. Selecting a name highlights the marker and vice versa.
+
+The map loads near the viewport. The browser keeps up to eight results for 30 minutes in the tab. No separate places service or database table is needed. The plugin uses `item_detail`. A theme can place the map earlier by printing `\mindstellar\mapsearch\Nearby::render(osc_item())`. The first map on a page takes precedence.
+
 ## How it works
 
 - The map loads its pins from the plugin's own address, `map-search/pins`, after each move. The REST API is not used: it gives only exact positions (listings placed by their city have none), and its guest answers cannot be cached.

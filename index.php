@@ -3,7 +3,7 @@
 Plugin Name: Map Search
 Plugin URI: https://github.com/mindstellar/shopclass-plugin-map-search
 Description: A map of listings on the search page, with pin clusters and a "Search this area" button. Uses free OpenFreeMap tiles by default, with no key.
-Version: 0.1.7
+Version: 0.2.0
 Author: Navjot Tomer (Mindstellar)
 Author URI: https://mindstellar.com
 Short Name: map-search
@@ -67,3 +67,5 @@ osc_add_route_hook(Plugin::ROUTE_PINS, 'map-search/pins(?:\?.*)?$', 'map-search/
 osc_add_hook(Plugin::ROUTE_PINS, array(Pins::class, 'respond'));
 
 osc_add_hook('search_ads_listing_top', array(Plugin::class, 'autoPlace'));
+
+osc_add_hook('item_detail', [\mindstellar\mapsearch\Nearby::class, 'autoPlace']);

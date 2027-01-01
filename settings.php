@@ -108,6 +108,23 @@ return array(
                 ),
             ),
         ),
+        [
+            'title' => __('Nearby places', 'map-search'),
+            'fields' => [
+                [
+                    'type' => 'checkbox', 'name' => 'nearby', 'default' => false,
+                    'label' => __('Show places near the listing pin', 'map-search'),
+                    'help' => __('Uses public map coordinates and OpenMapTiles points of interest. Distances are straight lines.', 'map-search'),
+                ],
+                [
+                    'type' => 'number', 'name' => 'nearby_radius', 'default' => '1000',
+                    'label' => __('Maximum distance in metres', 'map-search'),
+                    'attrs' => ['min' => 100, 'max' => 3000, 'step' => 1],
+                    'validate' => static fn ($value) => Plugin::validateRange($value, 100, 3000, true),
+                ],
+                ...\mindstellar\mapsearch\Nearby::fields(),
+            ],
+        ],
         array(
             'title'  => __('Where it shows', 'map-search'),
             'fields' => array(

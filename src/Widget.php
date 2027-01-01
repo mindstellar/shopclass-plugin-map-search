@@ -29,6 +29,16 @@ final class Widget
 
     private static bool $done = false;
 
+    public static function claim(): bool
+    {
+        if (self::$done) {
+            return false;
+        }
+        self::$done = true;
+
+        return true;
+    }
+
     public static function ready(): bool
     {
         if (self::$ready !== null) {
@@ -45,10 +55,9 @@ final class Widget
      */
     public static function render(array $opts = array()): string
     {
-        if (self::$done || !self::ready()) {
+        if (self::$done || !self::ready() || !self::claim()) {
             return '';
         }
-        self::$done = true;
         $lazy = !empty($opts['lazy']);
         $script = Plugin::asset('assets/maplibre/maplibre-gl.js');
         $style = Plugin::asset('assets/maplibre/maplibre-gl.css');
@@ -173,7 +182,8 @@ final class Widget
             . ($config['search'] !== '' ? '<a class="map-search-area" href="' . $e((string) $config['list']) . '" hidden>' . $e($text['area']) . '</a>' : '')
             . '<p class="map-search-status" role="status" aria-live="polite"></p>'
             . '</div>'
-            . '<a class="map-search-list" href="' . $e((string) $config['list']) . '">' . $e($text['list']) . '</a>'
+            . (isset($config['nearby']) ? '<div class="map-places"></div>'
+                : '<a class="map-search-list" href="' . $e((string) $config['list']) . '">' . $e($text['list']) . '</a>')
             . '</section>';
     }
 

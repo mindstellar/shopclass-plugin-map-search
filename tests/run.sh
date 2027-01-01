@@ -14,6 +14,7 @@ node --check assets/map-search.js || fail=1
 echo "── tests/map-search.test.js"
 node tests/map-search.test.js | tail -1
 [ "${PIPESTATUS[0]}" -eq 0 ] || fail=1
+node --test tests/nearby.test.js || fail=1
 for f in index.php settings.php src/*.php; do
     php -l "$f" >/dev/null || fail=1
 done

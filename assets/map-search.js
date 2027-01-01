@@ -399,6 +399,26 @@
     el.dispatchEvent(new CustomEvent('map-search:ready', { detail: { map: map } }));
     setTimeout(function () { foldCredit(el); }, 5000);
 
+    function scheme() {
+      var d = isDark(document, window);
+      if (d === dark) return;
+      var before = styleFor(dark);
+      dark = d;
+      if (styleFor(d) !== before) {
+        map.setStyle(styleFor(d), { diff: false });
+      } else if (!cfg.nearby) {
+        recolour();
+      }
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(scheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-bs-theme', 'class'] });
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', scheme);
+    }
+    if (cfg.nearby) return;
+
     var data = geojson([]);
     var fitting = plan.mode === 'fit';
     var adoptStart = false;
@@ -555,24 +575,7 @@
       map.on('mouseleave', id, function () { map.getCanvas().style.cursor = ''; });
     });
 
-    function scheme() {
-      var d = isDark(document, window);
-      if (d === dark) return;
-      var before = styleFor(dark);
-      dark = d;
-      if (styleFor(d) !== before) {
-        map.setStyle(styleFor(d), { diff: false });
-      } else {
-        recolour();
-      }
-    }
-    if (window.MutationObserver) {
-      new MutationObserver(scheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-bs-theme', 'class'] });
-    }
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      if (mq.addEventListener) mq.addEventListener('change', scheme);
-    }
+
   }
 
   function start() {

@@ -12,6 +12,7 @@
 
 require __DIR__ . '/lib/bootstrap.php';
 
+use mindstellar\mapsearch\Nearby;
 use mindstellar\mapsearch\Pins;
 use mindstellar\mapsearch\Plugin;
 use mindstellar\mapsearch\Widget;
@@ -158,5 +159,34 @@ ob_end_clean();
 ob_start();
 map_search_render();
 pin('a theme call after it prints nothing', '', ob_get_clean());
+
+function osc_settings_value(string $page, string $name): mixed
+{
+    return $GLOBALS['nearby'][$name] ?? false;
+}
+
+function osc_distance_unit(): string
+{
+    return 'mi';
+}
+
+harness_section('nearby places');
+fresh();
+$point = ['d_geo_lat' => 40, 'd_geo_long' => -73];
+pin('off by default', '', Nearby::render($point));
+$GLOBALS['nearby'] = ['nearby' => true, 'nearby_radius' => 800, 'nearby_school' => true];
+pin('no coordinates', '', Nearby::render([]));
+$GLOBALS['geo'] = false;
+pin('distance search off', '', Nearby::render($point));
+$GLOBALS['geo'] = true;
+$html = Nearby::render($point);
+$config = config_of($html);
+pin('allowed places only', ['radius' => 800, 'types' => ['school' => 'Schools'], 'unit' => 'mi'], $config['nearby']);
+pin('coordinates in map order', [40, -73], $config['center']);
+check('approximate pin described', str_contains($config['text']['note'], 'approximate'));
+pin('no other map after nearby', '', Widget::render());
+fresh();
+Widget::render();
+pin('no nearby after a search map', '', Nearby::render($point));
 
 exit(harness_result());

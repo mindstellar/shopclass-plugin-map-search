@@ -26,7 +26,8 @@ final class Plugin
     public const AUTO_FILTER = 'map_search_auto_place';
 
     /** Every preference the settings page stores. */
-    public const PREFERENCES = array('style_url', 'style_url_dark', 'api_key', 'center_lat', 'center_lng', 'zoom', 'max_pins', 'on_search');
+    public const PREFERENCES = array('style_url', 'style_url_dark', 'api_key', 'center_lat', 'center_lng', 'zoom', 'max_pins', 'nearby', 'nearby_radius',
+        'nearby_school', 'nearby_hospital', 'nearby_transit', 'nearby_park', 'nearby_shop', 'nearby_cafe', 'on_search');
 
     /** The plugin's index.php, set by it. */
     public static string $file = '';

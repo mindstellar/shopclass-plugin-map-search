@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Show nearby places and straight-line distances on listing pages.
+
 ## 0.1.7
 
 - Load MapLibre on demand for maps that start hidden.
