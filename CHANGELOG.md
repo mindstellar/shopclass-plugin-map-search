@@ -3,6 +3,7 @@
 ## 0.2.0
 
 - Show nearby places and straight-line distances on listing pages.
+- The map also loads when an optimiser joins the page's scripts.
 
 ## 0.1.7
 
