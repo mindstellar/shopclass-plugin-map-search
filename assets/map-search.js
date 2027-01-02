@@ -581,7 +581,11 @@
   function start() {
     var scriptUrl = document.currentScript && document.currentScript.src;
     function allowed(url, file) {
-      if (!scriptUrl) return false;
+      // An optimiser may serve this script from a bundle outside the plugin.
+      var local = '/oc-content/plugins/map-search/assets/maplibre/' + file;
+      if (url.origin === location.origin && url.pathname.endsWith(local)
+        && location.pathname.startsWith(url.pathname.slice(0, -local.length) + '/')) return true;
+      if (!scriptUrl || !new URL(scriptUrl).pathname.endsWith('/map-search/assets/map-search.js')) return false;
       var asset = new URL('maplibre/' + file, scriptUrl);
       return url.origin === asset.origin && url.pathname === asset.pathname;
     }
