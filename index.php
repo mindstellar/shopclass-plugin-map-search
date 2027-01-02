@@ -7,6 +7,7 @@ Version: 0.2.0
 Author: Navjot Tomer (Mindstellar)
 Author URI: https://mindstellar.com
 Short Name: map-search
+Plugin update URI: map-search
 Requires Shopclass: 7.1.0
 Tested up to: 7.2.1
 Requires PHP: 8.2

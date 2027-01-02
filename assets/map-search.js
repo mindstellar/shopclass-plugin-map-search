@@ -579,10 +579,17 @@
   }
 
   function start() {
+    var scriptUrl = document.currentScript && document.currentScript.src;
+    function allowed(url, file) {
+      if (!scriptUrl) return false;
+      var asset = new URL('maplibre/' + file, scriptUrl);
+      return url.origin === asset.origin && url.pathname === asset.pathname;
+    }
+
     function load(el) {
       var js = new URL(el.dataset.mapLazy, document.baseURI);
       var css = new URL(el.dataset.mapCss, document.baseURI);
-      if (js.origin !== location.origin || css.origin !== location.origin) {
+      if (!allowed(js, 'maplibre-gl.js') || !allowed(css, 'maplibre-gl.css')) {
         el.dispatchEvent(new CustomEvent('map-search:error'));
         return;
       }
@@ -610,11 +617,15 @@
       var el = document.querySelector('[data-map-search]');
       if (!el) return;
       if (!el.hasAttribute('data-map-lazy')) return init(el);
-      if (!window.IntersectionObserver) return load(el);
+      function whenReady() {
+        if (window.requestIdleCallback) window.requestIdleCallback(function () { load(el); }, { timeout: 1000 });
+        else window.setTimeout(function () { load(el); }, 0);
+      }
+      if (!window.IntersectionObserver) return whenReady();
       var observer = new IntersectionObserver(function (entries) {
         if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
         observer.disconnect();
-        load(el);
+        whenReady();
       });
       observer.observe(el);
     };

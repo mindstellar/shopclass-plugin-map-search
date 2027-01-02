@@ -84,7 +84,7 @@ msgstr ""
 msgid "Map Search"
 msgstr ""
 
-#: index.php:51
+#: index.php:52
 msgid "Map Search needs Shopclass 7.1 or later and is switched off. Update Shopclass to use it."
 msgstr ""
 
